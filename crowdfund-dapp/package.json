@@ -1,0 +1,40 @@
+{
+  "name": "crowdfund-dapp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "compile:contracts": "hardhat compile",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
+    "abi:sync": "node -e \"const fs=require('fs');const art=JSON.parse(fs.readFileSync('./artifacts/contracts/CrowdFund.sol/CrowdFund.json','utf-8'));fs.mkdirSync('./src/lib/abi',{recursive:true});fs.writeFileSync('./src/lib/abi/CrowdFund.json',JSON.stringify(art.abi,null,2));console.log('ABI synced:',art.abi.length,'items');\""
+  },
+  "dependencies": {
+    "@rainbow-me/rainbowkit": "^2.2.8",
+    "@tanstack/react-query": "^5.84.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.539.0",
+    "next": "14.2.31",
+    "react": "^18",
+    "react-dom": "^18",
+    "viem": "^2.33.3",
+    "wagmi": "^2.16.1",
+    "zustand": "^5.0.7"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "dotenv": "^17.2.1",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.31",
+    "hardhat": "^2.26.2",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}
